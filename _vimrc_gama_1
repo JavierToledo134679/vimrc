@@ -1,0 +1,127 @@
+"---------------------------------------------------------------------
+" youtube reference:  https://www.youtube.com/watch?v=YhqsjUUHj6g
+" Automatico reloading of vimrc
+"autocmd! bufwritepost .vimrc source %
+
+" better copy and paste
+"set pastetoggle=<F2>
+"set clipboard="unnamedplus"
+set clipboard=unnamed
+
+" Bind 'nohl' (remove highlight of your last search)
+"noremap <C-n> :nohl<CR>
+"vnoremap <C-n> :nohl<CR>
+"inoremap <C-n> :nohl<CR>
+"nunmap <C-n>
+
+" Press Space key to clear the currently highlighted portions
+nnoremap <silent> <Space> :nohl<CR><Space>
+
+"highlight ColorColumn ctermbg=magenta
+"call matchadd('ColorColumn', '\%81v', 100)
+
+"UTF8 version: exec "set listchars=eol:$,tab:\uBB\uBB,trail:\uB7,nbsp:~"
+"ANSI version: exec "set listchars=eol:$,tab:>~,nbsp:_,trail:."
+exec "set listchars=eol:$,tab:\uBB\uBB,trail:\uB7,nbsp:~"
+set nolist
+
+set foldmethod=indent		" manual, indent, expr, marker, syntax, diff
+
+" bind control movements between windows, instead of using <C-w>j , etc.
+" map <C-h> <C-w>h
+" map <C-j> <C-w>j
+" map <C-k> <C-w>k
+" map <C-l> <C-w>l
+"
+" Python folding plugin (2012)
+" mkdir -p ~/.vim/ftpplugin
+" wget -O 
+" set nofoldenable
+"---------------------------------------------------------------------
+
+" enter the current millenium
+set nocompatible
+set showcmd
+
+set number              "Sets the line numbers
+set relativenumber     	"Sets relative numbers
+set cursorline          "set cursorlineopt=number,line,screenline,both
+set nowrap
+set splitright          "for :vs[plit]
+set tabstop=4
+set shiftwidth=4
+set expandtab
+set swapfile
+set hlsearch            "highlight my searches
+set incsearch
+set t_Co=256
+"set background=dark	" default value is 'dark'?
+
+colorscheme iceberg
+"set colorcolumn=80			"sets a vertical color column, red
+set laststatus=2		" always show status line
+"set smartindent		" usually used with autoindent on
+set scrolloff=2
+set sidescrolloff=3
+"---------------------------------------------------------------------
+" GAMA Mapping
+"---------------------------------------------------------------------
+" change to uppercase and return to insert mode
+inoremap <c-u> <esc>gUiwi
+"
+"BASIC SETUP    REF: https://youtu.be/XA2WjJbmmoM?si=cwNhwosjiWiESfHO
+"
+"map F5 to run python code
+autocmd FileType python map <buffer> <F5> :!clear;python3 %<CR>
+autocmd FileType python imap <buffer> <F5> <esc>:w<CR>:!clear;python3 %<CR>
+"---------------------------------------------------------------------
+
+
+" enable syntax and plugins (for netrw)
+syntax enable
+"filetype plugin on
+
+" https://github.com/tpope/vim-commentary
+filetype plugin indent on
+
+
+" FINDING FILES:
+
+" Search down into subfolders
+" Provides tab-completion for all file-related tasks
+set path+=**
+
+" Display all matching files when we tab complete
+set wildmenu
+
+" NO WE CAN:
+" - Hit tab to :find by partial match
+" - See * to make it fuzzy
+
+" THINGS TO CONSIDER:
+" - :b lets you autocomplete any open buffer
+
+" TAG JUMPING:
+"
+" Create the `tags` file (may need to install ctags first)
+"command! MakeTags !ctags -R .
+
+" NOW WE CAN:
+" - Use ^] to jump to tag under cursor
+" - Use g^] for ambiguous tags
+" - Use ^t to jumb back the tag stack
+"
+" THINGS TO CONSIDER:
+" - This doesn't help if you want a visual list of tags
+"
+" AUTOCOMPLETE:
+" The good stuff is documented in |ins-completion|
+"
+" HIGHLIGHTS:
+" - ^x^n for JUST this file
+" - ^x^f for filenames (works with out path trick!)
+" - ^n for anything specified by the 'complete' option
+"
+" NOW WE CAN:
+" - Use ^n and ^p to go back and forth in the suggestion list
+"

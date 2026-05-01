@@ -1,0 +1,72 @@
+set nocompatible		" be IMproved, required
+filetype off			" required
+
+set number
+set relativenumber
+
+set clipboard+=unnamedplus
+
+call plug#begin()
+    " List your plugins here
+    Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+    Plug 'junegunn/fzf.vim'
+    Plug 'junegunn/seoul256.vim'
+
+    "Plug 'tpope/vim-sensible'
+    Plug 'tpope/vim-commentary'
+    Plug 'tpope/vim-surround'
+
+    Plug 'dense-analysis/ale'
+    Plug 'nvie/vim-flake8'
+
+    Plug 'jnurmine/zenburn'
+call plug#end()
+
+"Al your Plugins must be added before the following line
+filetype plugin indent on
+
+"UTF8 version: exec "set listchars=eol:$,tab:\uBB\uBB,trail:\uB7,nbsp:~"
+"ANSI version: exec "set listchars=eol:$,tab:>~,nbsp:_,trail:."
+exec "set listchars=eol:$,tab:\uBB\uBB,trail:\uB7,nbsp:."
+set nolist
+
+set showcmd
+set cursorline          "set cursorlineopt=number,line,screenline,both
+set cursorlineopt=both
+set laststatus=2	" always show status line
+set swapfile
+set hlsearch            "highlight my searches
+set incsearch
+"syntax on
+set scrolloff=2 sidescrolloff=3
+
+set splitright          "for :vs[plit]
+set tabstop=4 shiftwidth=4 expandtab
+set swapfile
+
+set t_Co=256
+colorscheme jellybeans
+"set colorcolumn=80			"sets a vertical color column, red
+"colorscheme seoul256
+"let g:seoul256_background = 233
+
+set foldmethod=indent		" manual, indent, expr, marker, syntax, diff
+
+"---------------------------------------------------------------------
+" Press Space key to clear the currently highlighted portions
+nnoremap <silent> <Space> :nohl<CR><Space>
+"map F5 to run python code
+autocmd FileType python map <buffer> <F5> :!clear;python3 %<CR>
+autocmd FileType python imap <buffer> <F5> <esc>:w<CR>:!clear;python3 %<CR>
+"---------------------------------------------------------------------
+
+au BufNewFile, BufRead *.py
+	\ set tabstop=4
+	\ set softtabstop=4
+	\ set shiftwidth=4
+	\ set textwidth=79
+	\ set expandtab
+	\ set autoindent
+	\ set fileformat=unix
+
+let g:ale_linters = {'python': ['flake8']}
